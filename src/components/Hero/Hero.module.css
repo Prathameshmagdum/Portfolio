@@ -1,0 +1,213 @@
+/* src/components/Hero.module.css */
+
+.heroSection {
+  /* Uses global .section-padding */
+  /* background-color: var(--color-background); */ /* REMOVED - Controlled by Home.jsx wrapper */
+  position: relative;
+  transition: background-color 0.3s ease; /* Added */
+}
+
+.heroGrid {
+  display: grid;
+  gap: 2rem; /* gap-8 */
+  align-items: center;
+}
+
+@media (min-width: 768px) { /* md */
+  .heroGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)); /* md:grid-cols-2 */
+    gap: 4rem; /* md:gap-16 */
+  }
+}
+
+.heroContent {
+  text-align: center;
+}
+
+@media (min-width: 768px) { /* md */
+  .heroContent {
+    text-align: left; /* md:text-left */
+  }
+}
+
+.heroIntro {
+  font-size: 1.125rem; /* lg */
+  font-weight: 500; /* medium */
+  color: var(--color-accent);
+  margin-bottom: 0.5rem; /* mb-2 */
+  text-transform: uppercase;
+}
+
+@media (min-width: 768px) { /* md */
+  .heroIntro {
+    font-size: 1.25rem; /* md:text-xl */
+  }
+}
+
+.heroName {
+  /* Uses base h1 styles */
+  margin-bottom: 0.75rem; /* mb-3 */
+  background: linear-gradient(90deg, var(--color-text-primary), var(--color-accent)); /* Use variables */
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-fill-color: transparent;
+}
+
+.heroTitle {
+  /* Uses base h2 styles */
+  margin-bottom: 1.5rem; /* mb-6 */
+  color: var(--color-text-secondary); /* UPDATED */
+  transition: color 0.3s ease; /* Added */
+}
+
+@media (min-width: 768px) { /* md */
+  .heroTitle {
+    margin-bottom: 2rem; /* md:mb-8 */
+  }
+}
+
+/* Description uses base p styles */
+.heroDescription {
+   /* Use global p styles or define here if specific */
+   /* Example: max-width: 36rem; md:max-w-md */
+   margin-bottom: 1.5rem; /* mb-6 */
+}
+
+@media (min-width: 768px) { /* md */
+  .heroDescription {
+    margin-bottom: 2rem; /* md:mb-8 */
+  }
+}
+
+.heroButtons {
+  display: flex;
+  flex-wrap: wrap; /* Allow wrapping on small screens */
+  gap: 0.75rem; /* gap-3 */
+  justify-content: center;
+}
+
+@media (min-width: 640px) { /* sm */
+  .heroButtons {
+    gap: 1rem; /* sm:gap-4 */
+  }
+}
+
+@media (min-width: 768px) { /* md */
+  .heroButtons {
+    justify-content: flex-start; /* md:justify-start */
+  }
+}
+
+.heroButtonSecondary {
+  background-color: var(--color-card-bg); /* UPDATED - Use card bg for contrast */
+  color: var(--color-accent);
+  border: 1px solid var(--color-accent);
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease; /* Added */
+}
+
+.heroButtonSecondary:hover {
+  /* Use variables for hover - slight opacity on accent might work */
+  background-color: var(--color-accent-light); /* Use light accent bg */
+  color: var(--color-accent-dark); /* Use accent dark text */
+  border-color: var(--color-accent); /* Keep accent border or use hover */
+}
+
+.heroImageContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 2rem; /* Add space on mobile */
+}
+
+@media (min-width: 768px) { /* md */
+  .heroImageContainer {
+    margin-top: 0;
+  }
+}
+
+.heroImage {
+  max-width: 80%; /* Adjust as needed */
+  height: auto;
+  border-radius: 1rem; /* Optional */
+  /* Add subtle animation or effect if desired */
+}
+
+@media (min-width: 1024px) { /* lg */
+  .heroImage {
+    max-width: 100%; /* Allow larger image on large screens */
+  }
+}
+
+/* Skills Marquee Styles */
+.skillsMarqueeContainer {
+  margin-top: 3rem;
+  overflow: hidden;
+  /* Optional background using variable */
+  /* background: var(--color-input-bg); */
+  /* background: #eee; */ /* REMOVED Comment */
+  position: relative; /* For pseudo-elements if needed */
+  padding: 1rem 0; /* Add some vertical padding */
+}
+
+@media (min-width: 768px) { /* md */
+  .skillsMarqueeContainer {
+    margin-top: 4rem; /* md:mt-16 */
+  }
+}
+
+.skillsRow {
+  display: flex;
+  width: max-content; /* Ensure it goes beyond screen width */
+  margin-bottom: 10px;
+}
+
+.skillsRow2{
+  margin-left: 30px;
+}
+.skillsRowContent {
+  display: flex;
+  align-items: center;
+  gap: 2rem; /* Adjust gap between icons */
+  padding: 0 1rem; /* Add horizontal padding */
+}
+
+
+/* Pause animation on hover */
+.skillsMarqueeContainer:hover .skillsRowContent {
+  animation-play-state: paused;
+}
+
+
+.skillItemMarquee {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px; /* Increased size to accommodate padding */
+  height: 50px; /* Increased size */
+  flex-shrink: 0; 
+
+  /* NEW: Add background, padding, and border-radius */
+  background-color: var(--color-card-bg);
+  border-radius: 50%; /* Adjust as desired */
+  padding: 8px; /* Adjust as desired */
+  border: 1px solid var(--color-card-border); /* Optional border */
+  transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.2s ease; /* Added transitions */
+}
+
+/* Optional: Add a hover effect to the container */
+.skillItemMarquee:hover {
+  background-color: var(--color-input-bg); /* Slightly different bg on hover */
+  border-color: var(--color-accent); /* Accent border on hover */
+  transform: scale(1.05); /* Slight scale effect */
+}
+
+/* Style the TechIcon within the marquee */
+.skillItemMarquee svg {
+  width: 100%; /* Make SVG fill the padded container */
+  height: 100%; 
+  /* color changes removed */
+}
+
+/* Hover effect on SVG removed */
+/* .skillItemMarquee:hover svg { ... } */ 

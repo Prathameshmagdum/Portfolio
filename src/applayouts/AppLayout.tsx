@@ -1,0 +1,53 @@
+import  { useState, useEffect } from 'react';
+import Navbar from './Navbar'; // Use relative path
+import Footer from './Footer'; // Use relative path
+import { Analytics } from '@vercel/analytics/react';
+import { SpeedInsights } from '@vercel/speed-insights/react';
+import { Outlet } from 'react-router-dom';
+
+
+const AppLayout = () => {
+  // --- Theme State --- 
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    // Guard against SSR/build environments where localStorage might not be available
+    if (typeof window !== 'undefined') {
+      const savedTheme = localStorage.getItem('theme');
+      if (savedTheme === 'light' || savedTheme === 'dark') {
+        return savedTheme;
+      }
+    }
+    // Default theme if localStorage is unavailable or value is invalid
+    return 'light'; 
+  });
+
+  // --- Effect to Apply Theme --- 
+  useEffect(() => {
+    // Effect only runs client-side, so window/document are safe here
+    document.documentElement.setAttribute('data-theme', theme);
+    try {
+      localStorage.setItem('theme', theme);
+    } catch (error) {
+      console.warn("Could not save theme to localStorage:", error);
+    }
+  }, [theme]); // Rerun only when theme changes
+
+  // --- Toggle Function --- 
+  const toggleTheme = (): void => {
+    setTheme((prevTheme) => (prevTheme === 'light' ? 'dark' : 'light'));
+  };
+
+  return (
+    <>
+      <Navbar currentTheme={theme} toggleTheme={toggleTheme} /> 
+      <main>
+        {/* Render children directly instead of Outlet */} 
+        <Outlet/> 
+      </main>
+      <Footer /> 
+      <Analytics /> 
+      <SpeedInsights /> 
+    </>
+  );
+};
+
+export default AppLayout; 

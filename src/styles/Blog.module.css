@@ -1,0 +1,406 @@
+/* src/components/Blog.module.css */
+
+.blogSection {
+  /* Add styles for the overall blog section container */
+  padding-top: 4rem; 
+  padding-bottom: 4rem;
+}
+
+/* Blog List Styles */
+.postList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  margin-top: 2rem;
+}
+
+.postListItem {
+  margin-bottom: 2rem;
+  border-bottom: 1px solid var(--color-border-light); /* Example border */
+  padding-bottom: 1.5rem;
+}
+
+.postListItem:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+}
+
+.postLink {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  transition: color 0.2s ease;
+}
+
+.postLink:hover .postTitle {
+  color: var(--color-primary); /* Example hover effect */
+}
+
+.postTitle {
+  font-size: 1.3rem; /* Slightly smaller for cards */
+  margin-bottom: 0.75rem;
+  color: var(--color-text-primary);
+}
+
+.postDate {
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+}
+
+.noPosts {
+  margin-top: 2rem;
+  color: var(--color-text-secondary);
+  text-align: center;
+}
+
+/* Blog Post Styles */
+.postArticle {
+  margin-top: 2rem;
+  max-width: 75ch; /* Limit width for readability */
+  margin-left: auto; /* Center the article */
+  margin-right: auto;
+}
+
+.postHeader {
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+.featuredImage {
+  width: 100%; /* Make image responsive */
+  max-height: 150px; /* Limit height */
+  object-fit: cover; /* Crop image nicely */
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+}
+
+.postTitleArticle {
+  font-size: 2.5rem; /* Larger title for single post */
+  margin-bottom: 0.75rem;
+  color: var(--color-text-primary);
+}
+
+.postDateArticle {
+  font-size: 1rem;
+  color: var(--color-text-secondary);
+}
+
+.postContent {
+  line-height: 1.7;
+  font-size: 1.1rem;
+  margin-top: 2rem; /* Add space above content */
+}
+
+.postContent h1,
+.postContent h2,
+.postContent h3,
+.postContent h4,
+.postContent h5,
+.postContent h6 {
+  margin-top: 2em;
+  margin-bottom: 1em;
+  line-height: 1.3; /* Adjust heading line height */
+  font-weight: 700; /* Make headings bolder */
+  color: var(--color-text-primary);
+}
+
+/* Add specific sizes for headings */
+.postContent h2 { font-size: 1.8rem; }
+.postContent h3 { font-size: 1.5rem; }
+.postContent h4 { font-size: 1.25rem; }
+
+.postContent p {
+  margin-bottom: 1.25em;
+}
+
+.postContent a {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+
+.postContent a:hover {
+  color: var(--color-primary-hover);
+  text-decoration: none;
+}
+
+.postContent ul,
+.postContent ol {
+  margin-left: 2rem;
+  margin-bottom: 1.25em;
+}
+
+.postContent li {
+  margin-bottom: 0.5em;
+}
+
+/* Ensure list items have markers */
+.postContent ul li::marker {
+  color: var(--color-text-secondary);
+}
+.postContent ol {
+  list-style: decimal;
+}
+
+.postContent code {
+  background-color: var(--color-bg-code); 
+  padding: 0.2em 0.4em;
+  border-radius: 4px; /* Slightly more rounded */
+  font-size: 0.9em;
+  font-family: var(--font-mono);
+  color: var(--color-text-code); /* Add a code text color variable if needed */
+}
+
+.postContent pre {
+  background-color: var(--color-bg-code-block); 
+  padding: 1.25em; /* More padding */
+  border-radius: 6px; /* Slightly more rounded */
+  overflow-x: auto;
+  margin-bottom: 1.5em; /* More space after code blocks */
+}
+
+.postContent pre code {
+  background-color: transparent;
+  padding: 0;
+  font-size: 0.9em; /* Ensure code block font size matches inline */
+}
+
+.postContent blockquote {
+  border-left: 4px solid var(--color-border-quote); 
+  padding-left: 1.5em; /* More padding */
+  margin-left: 0;
+  margin-right: 0;
+  margin-bottom: 1.5em;
+  font-style: normal; /* Remove italic or keep if preferred */
+  color: var(--color-text-secondary);
+}
+
+.postContent blockquote p {
+  margin-bottom: 0.5em; /* Reduce paragraph margin inside blockquote */
+}
+
+.postFooter {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--color-border-light);
+  display: flex; /* Use flexbox */
+  justify-content: space-between; /* Push items to edges */
+  align-items: center; /* Vertically align items */
+}
+
+.backLink {
+  color: var(--color-primary);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.backLink:hover {
+  text-decoration: underline;
+  color: var(--color-primary-hover);
+}
+
+/* Share Link Styles */
+.shareLink {
+  display: inline-flex; /* Align icon and text */
+  align-items: center;
+  color: #0077b5; /* LinkedIn blue */
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.shareLink svg {
+  margin-right: 0.4rem; /* Space between icon and text */
+}
+
+.shareLink:hover {
+  color: #005582; /* Darker LinkedIn blue on hover */
+  text-decoration: none;
+}
+
+/* Loading/Error Styles */
+.loading,
+.error {
+  text-align: center;
+  padding: 4rem 0;
+  font-size: 1.2rem;
+  color: var(--color-text-secondary);
+}
+
+/* Masonry Styles */
+.myMasonryGrid {
+  display: flex;
+  margin-left: -2rem; /* Adjust based on column gap, counteracts column padding */
+  width: auto;
+  margin-top: 2rem; /* Keep the top margin */
+}
+
+.myMasonryGridColumn {
+  padding-left: 2rem; /* Column gap */
+  background-clip: padding-box; /* Prevent background from overlapping padding */
+}
+
+/* Style items (cards) within columns */
+.myMasonryGridColumn > a, /* Target the Link component which is the card */
+.myMasonryGridColumn > div { /* If you wrap cards in divs later */
+  margin-bottom: 2rem; /* Vertical gap between items in the same column */
+}
+
+/* Keep existing .postCard styles but configure for border-image */
+.postCard {
+  /* Keep unique styles */
+  background-color: var(--color-white);
+  border-radius: 8px;
+  text-decoration: none;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+
+  /* Keep optional hover transform if desired */
+  transition: transform 0.2s ease-out;
+}
+
+/* Optional: Add a subtle hover effect */
+.postCard:hover {
+  transform: translateY(-3px);
+}
+
+/* Styles for the title link if needed */
+.postTitleLink {
+  text-decoration: none;
+  color: inherit;
+}
+.postTitleLink:hover .postTitle {
+   color: var(--color-primary);
+}
+
+/* Container for tags within the card */
+.tagsContainer {
+  margin-top: 1rem; /* Space above the tags */
+  line-height: 1.4; /* Adjust spacing if tags wrap */
+}
+
+/* Individual tag style */
+.tagItem {
+  display: inline-block;
+  background-color: var(--color-tag-bg);
+  color: var(--color-accent);
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px; /* Pill shape */
+  font-size: 0.8rem;
+  font-weight: 500;
+  margin-right: 0.5rem;
+  margin-bottom: 0.5rem; /* Space for wrapping tags */
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.tagItem:hover {
+  background-color: var(--color-tag-hover-bg);
+  color: var(--color-accent);
+}
+
+/* Styles for code blocks using react-syntax-highlighter */
+.codeBlockWrapper {
+  position: relative; /* For positioning the button */
+  margin-bottom: 1.5em;
+}
+
+.codeBlockWrapper > div { /* Target the div generated by SyntaxHighlighter (PreTag="div") */
+  border-radius: 6px;
+  padding: 1.25em !important; /* Override default padding if needed */
+}
+
+.copyButton {
+  position: absolute;
+  top: 0.75em; /* Adjust position */
+  right: 0.75em;
+  background-color: var(--color-copy-button-bg);
+  color: var(--color-copy-button-text);
+  border: none;
+  padding: 0.3em 0.6em;
+  border-radius: 4px;
+  cursor: pointer;
+  opacity: 0.6;
+  transition: opacity 0.2s ease;
+  display: flex; /* Align icon nicely */
+  align-items: center;
+  justify-content: center;
+}
+
+.codeBlockWrapper:hover .copyButton {
+  opacity: 1;
+}
+
+.copyButton:hover {
+  background-color: var(--color-copy-button-hover-bg);
+}
+
+/* Style for inline code (optional, if you want it different from blocks) */
+.inlineCode {
+  background-color: var(--color-bg-code); 
+  padding: 0.2em 0.4em;
+  border-radius: 4px;
+  font-size: 0.9em;
+  font-family: var(--font-mono);
+  color: var(--color-text-code);
+}
+
+/* Style for the image within the card */
+.postCardImage {
+  width: 100%; /* Make image fill the card width */
+  max-height: 180px; /* Set a maximum height - ADJUST THIS VALUE AS NEEDED */
+  height: auto; /* Maintain aspect ratio initially */
+  object-fit: cover; /* Crop image nicely to fit the space */
+  display: block; /* Remove extra space below image */
+}
+
+/* Adjust padding on card content if needed */
+.cardContent {
+  padding: 1.5rem;
+  flex-grow: 1; /* Allow content to fill remaining space */
+}
+
+/* You might need to adjust existing .postCard rules if they conflict */
+
+.clearFilterLink {
+  display: inline-block;
+  margin-top: 1rem;
+  margin-bottom: 1rem; /* Add some space below */
+  color: var(--color-primary);
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.clearFilterLink:hover {
+  text-decoration: underline;
+  color: var(--color-primary-hover);
+}
+
+
+
+/* Make sure card content is clickable if the card itself isn't a link */
+.postCard > * {
+    pointer-events: auto; /* Allow clicks on content inside */
+}
+
+.postDescription {
+  margin-top: 0.5rem; /* Adjust spacing as needed */
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 3; /* Limit to 3 lines */
+  line-clamp: 3; /* Limit to 3 lines */
+  -webkit-box-orient: vertical;
+  color: var(--text-secondary); /* Or your desired text color */
+  font-size: 0.9rem; /* Adjust font size as needed */
+  line-height: 1.4; /* Adjust line height as needed */
+}
+
+.temporaryGridContainer {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); /* Example grid */
+  gap: 1rem;
+} 

@@ -1,0 +1,385 @@
+/* src/components/Experience.module.css */
+
+.experienceSection {
+  /* Uses global section-padding */
+  /* background-color: var(--color-background); */ /* REMOVED - Controlled by Home.jsx wrapper */
+}
+
+/* Optional background gradient */
+.experienceBgGradient {
+  /* Example: 
+  background: linear-gradient(180deg, var(--color-background) 0%, var(--color-card-bg) 100%); 
+  */
+}
+
+.timelineContainer {
+  position: relative;
+  /* max-width: 56rem;  */
+  margin: 2rem auto 0; 
+}
+
+/* New container for just the visual line/drop elements */
+.timelineVisuals {
+  position: absolute;
+  inset: 0; 
+  z-index: 0; 
+  pointer-events: none; 
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 10%,
+    black 90%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    black 10%,
+    black 90%,
+    transparent 100%
+  );
+}
+
+/* Vertical timeline line (Background) - Target within Visuals */
+.timelineVisuals::before {
+  content: '';
+  position: absolute;
+  width: 3px;
+  background-color: var(--color-card-border); 
+  top: 0;
+  bottom: 0;
+  left: 20px;
+  transform: translateX(-50%);
+  z-index: 0;
+}
+
+/* Vertical timeline line (Progress Indicator) - Target within Visuals */
+.timelineVisuals::after {
+  content: '';
+  position: absolute;
+  width:3px; 
+  background-color: transparent; 
+  background-image: linear-gradient(
+    to top, 
+    rgba(14, 165, 233, 0.9) 0%,   
+    rgba(14, 165, 233, 0.7) 20%,  
+    rgba(14, 165, 233, 0.3) 60%,  
+    rgba(14, 165, 233, 0.1) 90%,  
+    transparent 100%
+  );
+  top: 0;
+  bottom: auto; 
+  left: 20px; 
+  transform: translateX(-50%);
+  height: calc(var(--scroll-progress, 0) * 100%); 
+  z-index: 1; 
+  transition: height 0.1s linear;
+}
+
+/* Drop indicator element - Target within Visuals */
+.timelineVisuals .timelineDropIndicator {
+  position: relative; 
+  width: 5px; 
+  height: 10px; 
+  background-color: var(--color-accent);
+  border-radius: 50% 50% 3px 3px / 50% 50% 8px 8px;
+  left: 20px; 
+  top: calc(var(--scroll-progress, 0) * 100% - 1px); 
+  transform: translate(-50%, -50%) rotate(180deg); 
+  z-index: 2; 
+  transition: top 0.1s linear;
+}
+
+/* Blurred overlay for smoother connection */
+.timelineVisuals .timelineDropIndicator::before {
+  content: '';
+  position: absolute;
+  bottom: -1px; 
+  left: 50%;
+  transform: translateX(-50%);
+  width: 3px; 
+  height: 4px; 
+  background: linear-gradient(to top, var(--color-accent) 0%, transparent 100%);
+  filter: blur(1px); 
+  z-index: 3; 
+  border-radius: 1px; 
+}
+
+@media (min-width: 768px) { 
+  .timelineVisuals::before,
+  .timelineVisuals::after,
+  .timelineVisuals .timelineDropIndicator {
+    left: 50%;
+  }
+}
+
+.timelineItem {
+  position: relative;
+  z-index: 1; 
+  margin-bottom: 2.5rem; 
+}
+
+@media (min-width: 768px) { /* md */
+  .timelineItem {
+    width: 50%;
+    margin-bottom: 3rem;
+  }
+  .timelineItem:nth-child(odd) {
+    left: 0;
+    padding-right: 50px;
+    padding-left: 0;
+  }
+  .timelineItem:nth-child(even) {
+    left: 50%;
+    padding-left: 50px;
+    padding-right: 0;
+  }
+
+  .timelineCard {
+    margin-left: 0; /* Reset mobile margin */
+    max-width: 560px; /* Constrain card width - Increased from 480px */
+    width: 100%;
+    text-align: left; /* Ensure card content is always LTR */
+    min-width: 500px
+  }
+
+  .timelineItem:nth-child(odd) .timelineCard {
+    margin-left: auto; /* Push card to the right */
+    margin-right: 0;
+  }
+  
+  .timelineItem:nth-child(even) .timelineCard {
+    margin-left: 0;
+    margin-right: auto;
+  }
+}
+
+.timelineLogoHolder {
+  position: absolute;
+  left: 20px; 
+  top: 50%; 
+  transform: translate(-50%, -50%); 
+  z-index: 10;
+  background-color: var(--color-accent);
+  width: 40px; 
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid var(--color-background);
+  overflow: visible; /* Ensure overflow is not hidden */
+}
+
+/* Accent color fill ring - Revealed by clip-path */
+.timelineLogoHolder::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 3px solid var(--color-accent);
+  height: 100%; 
+  box-sizing: border-box; 
+  z-index: 12; 
+  clip-path: inset(0 0 calc(100% - var(--logo-fill-progress, 0) * 100%) 0);
+}
+
+@media (min-width: 768px) { /* md */
+  .timelineItem:nth-child(odd) .timelineLogoHolder {
+     left: 100%; /* Position left edge at parent's right edge (center line) */
+     /* Inherits top: 50%, transform: translate(-50%, -50%) */
+     width: 50px; 
+     height: 50px;
+  }
+  .timelineItem:nth-child(even) .timelineLogoHolder {
+     left: 0; /* Position left edge at parent's left edge (center line) */
+     /* Inherits top: 50%, transform: translate(-50%, -50%) */
+     width: 50px; 
+     height: 50px;
+  }
+}
+
+.timelineLogoHolder img {
+  /* width: 70%; */ 
+  /* height: 70%; */
+  /* object-fit: contain; */
+  /* border-radius: 50%; */
+}
+
+/* NEW: Style for the image tag */
+.timelineLogoImage {
+  width: 70%;
+  height: 70%;
+  object-fit: contain;
+  border-radius: 50%;
+}
+
+/* Style for fallback text if image fails or isn't provided */
+.timelineLogoFallback {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: var(--color-white);
+}
+
+.timelineCard {
+  position: relative;
+  /* background-color: var(--color-card-bg); */ /* REMOVED - Handled by .glow-card */
+  padding: 1.5rem;
+  border-radius: 0.5rem;
+  margin-left: 45px;
+  border: 1px solid var(--color-card-border);
+}
+
+@media (min-width: 768px) { /* md */
+  .timelineCard {
+    margin-left: 0;
+  }
+}
+
+.titleLocation {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 0.5rem; /* mb-2 */
+}
+
+@media (min-width: 768px) { /* md */
+  .timelineItem:nth-child(odd) .titleLocation {
+     align-items: flex-start; /* Keep titles LTR */
+  }
+  .timelineItem:nth-child(even) .titleLocation {
+     align-items: flex-start; /* Align left */
+  }
+
+  /* Adjust text alignment within odd items if needed */
+  .timelineItem:nth-child(odd) .titleLocation {
+     align-items: flex-start; /* Keep titles LTR */
+  }
+  .timelineItem:nth-child(odd) .date {
+     text-align: left; /* Keep dates LTR */
+  }
+  .timelineItem:nth-child(odd) .techStack {
+    text-align: left; /* Keep tech stack LTR */
+  }
+}
+
+.titleLocation h5 { /* Job Title */
+  font-size: 1.125rem; /* lg */
+  font-weight: 600;
+  color: var(--color-heading);
+  margin-bottom: 0.1rem;
+}
+
+@media (min-width: 768px) { /* md */
+  .titleLocation h5 {
+    font-size: 1.25rem; /* xl */
+  }
+}
+
+.titleLocation span { /* Location */
+  font-size: 0.875rem; /* sm */
+  color: var(--color-text-secondary);
+}
+
+.companyLink {
+  font-weight: 500;
+  color: var(--color-accent);
+  text-decoration: none;
+  display: inline-block;
+  margin-bottom: 0.25rem; /* mb-1 */
+  transition: color 0.2s ease;
+}
+
+.companyLink:hover {
+  color: var(--color-accent-hover);
+  text-decoration: underline;
+}
+
+.date {
+  font-size: 0.875rem; /* sm */
+  font-weight: 500;
+  color: var(--color-accent);
+  margin-bottom: 1rem; /* mb-4 */
+}
+
+@media (min-width: 768px) { /* md */
+  .timelineItem:nth-child(odd) .date {
+     /* Keep text-align: right from parent */
+  }
+}
+
+.techStack {
+  margin-bottom: 1rem; /* mb-4 */
+}
+
+.techStack strong {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-heading);
+}
+
+.techStack span {
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+}
+
+@media (min-width: 768px) { /* md */
+  .timelineItem:nth-child(odd) .techStack {
+    /* Keep text-align: right from parent */
+  }
+}
+
+.descriptionList {
+  list-style: none; /* Remove default bullets */
+  padding-left: 0;
+  margin-top: 0.5rem;
+  margin-bottom: 0;
+  font-size: 0.9rem; /* text-sm */
+  color: var(--color-text-secondary);
+  text-align: left; /* Ensure list items are left-aligned */
+}
+
+.descriptionList li {
+  position: relative;
+  padding-left: 1.2em; /* Space for bullet */
+  margin-bottom: 0.3rem; /* space-y-1 approx */
+}
+
+/* Custom bullet point */
+.descriptionList li::before {
+  content: '•'; /* Bullet character */
+  position: absolute;
+  left: 0;
+  top: 0;
+  color: var(--color-accent);
+  font-weight: bold;
+  font-size: 1em;
+}
+
+.timelineLineBefore {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 4px;
+  /* background: linear-gradient(
+    to bottom,
+    rgba(14, 165, 233, 0.9) 0%, 
+    rgba(14, 165, 233, 0.7) 20%,
+    rgba(14, 165, 233, 0.3) 60%,
+    rgba(14, 165, 233, 0.1) 90%,
+    transparent 100%
+  ); */
+  /* UPDATED: Use var() with alpha - requires var(--color-accent) to be hex/rgb */
+  /* Assuming --color-accent is #0ea5e9 for light, #38bdf8 for dark */
+  /* We might need to define --color-accent-rgb for better compatibility */
+  background: linear-gradient(
+    to bottom,
+    rgba(from var(--color-accent) r g b / 0.9) 0%, /* Using 'from' for relative colors */
+    rgba(from var(--color-accent) r g b / 0.7) 20%,
+    rgba(from var(--color-accent) r g b / 0.3) 60%,
+    rgba(from var(--color-accent) r g b / 0.1) 90%,
+    transparent 100%
+  );
+} 
